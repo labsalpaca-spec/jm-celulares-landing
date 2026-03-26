@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM Celulares | Repuestos Originales & Envíos Nacionales</title>
+    <style>
+        /* PALETA AZUL-NARANJA BASADA EN EL LOGO */
+        :root {
+            /* Colores del logo (azul a naranja) */
+            --logo-blue-dark: #1e3a8a;    /* Azul oscuro */
+            --logo-blue: #3b82f6;         /* Azul principal */
+            --logo-orange: #f97316;       /* Naranja */
+            --logo-orange-light: #fb923c; /* Naranja claro */
+            --logo-white: #ffffff;
+            --logo-gray: #4b5563;
+            
+            /* Colores complementarios */
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
+            --instagram-purple: #833AB4;
+            --instagram-pink: #E1306C;
+            --instagram-blue: #405DE6;
+            
+            /* Paleta de fondo */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-gradient: linear-gradient(135deg, #0f172a, #1a1f3a);
+            
+            /* Utilidades */
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* RESET MODERNO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-gradient);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER CON GRADIENTE AZUL-NARANJA */
+        header {
+            background: linear-gradient(135deg, var(--logo-blue-dark), var(--logo-blue));
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.3);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--logo-orange);
+        }
+        
+        .logo-text h1 {
+            font-size: 28px;
+            color: white;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        /* HERO CON GRADIENTE AZUL-NARANJA */
+        .hero {
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(30, 58, 138, 0.2) 0%,
+                rgba(59, 130, 246, 0.1) 50%,
+                rgba(249, 115, 22, 0.05) 100%);
+            z-index: -1;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        /* BOTONES CON GRADIENTE AZUL-NARANJA */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5);
+            background: linear-gradient(135deg, var(--logo-orange), var(--logo-blue));
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* CARDS CON BORDES NARANJA */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: white;
+        }
+        
+        .section-title span {
+            background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            border-top: 4px solid var(--logo-orange);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--logo-blue), var(--logo-orange));
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        /* UBICACIONES CON ACENTO NARANJA */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .location-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            box-shadow: var(--shadow);
+        }
+        
+        .location-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .location-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        /* CONTACTO CON FONDO GRADIENTE */
+        .contact-section {
+            background: linear-gradient(135deg, 
+                rgba(30, 58, 138, 0.15), 
+                rgba(249, 115, 22, 0.1));
+            border-radius: var(--radius);
+            padding: 50px;
+            margin-top: 40px;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(30, 58, 138, 0.15);
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid rgba(249, 115, 22, 0.1);
+        }
+        
+        .contact-item:hover {
+            background: rgba(249, 115, 22, 0.15);
+            transform: translateX(5px);
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        /* FOOTER CON GRADIENTE */
+        footer {
+            background: linear-gradient(135deg, var(--logo-blue-dark), rgba(15, 23, 42, 0.95));
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            border-top: 3px solid var(--logo-orange);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo img {
+            height: 50px;
+            border-radius: 10px;
+            border: 2px solid var(--logo-orange);
+            margin-bottom: 15px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        /* FLOATING BUTTONS CON NARANJA */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .floating-whatsapp {
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));
+        }
+        
+        .floating-instagram {
+            background: linear-gradient(45deg, var(--instagram-blue), var(--instagram-purple), var(--instagram-pink));
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-section {
+                padding: 30px 20px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* EFECTO DE PARTÍCULAS PARA EL HERO */
+        .particle {
+            position: absolute;
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER CON GRADIENTE AZUL-NARANJA -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo-jm.jpg" alt="JM Celulares Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>JM Celulares</h1>
+                    <p>Repuestos Originales & Envíos Nacionales</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="fade-in">Repuestos de Calidad para tu <span style="color: var(--logo-orange);">Celular</span></h2>
+            <p class="fade-in">Especialistas en repuestos originales y genéricos de alta calidad. Enviamos a todo el país con garantía y seguimiento en tiempo real.</p>
+            
+            <div class="fade-in" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://wa.me/5492616940727" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                </a>
+                <a href="#ubicaciones" class="btn btn-primary">
+                    <i class="fas fa-map-marker-alt"></i> Ver Sucursales
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Repuestos Originales</h3>
+                    <p>Pantallas, baterías, módulos de carga y más con garantía de fábrica y compatibilidad total para todas las marcas.</p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Repuestos Genéricos</h3>
+                    <p>Alternativas de alta calidad con excelente relación precio-calidad. Perfectos para cualquier presupuesto.</p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Envíos Nacionales</h3>
+                    <p>Enviamos a todo el país con seguimiento en tiempo real. Express (24-48h) y estándar (3-5 días).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIONES -->
+    <section id="ubicaciones" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestras <span>Sucursales</span></h2>
+            
+            <div class="locations-grid">
+                <div class="location-card fade-in">
+                    <div class="location-header">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div>
+                            <h3>Ciudad de Mendoza</h3>
+                            <p style="color: rgba(255, 255, 255, 0.8); font-size: 14px;">Sucursal Principal</p>
+                        </div>
+                    </div>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Dirección:</strong> Salta 1320, Ciudad de Mendoza</p>
+                    <p><i class="fas fa-clock" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Horarios:</strong> Lunes a Viernes: 9:00 - 19:00 | Sábados: 9:00 - 13:00</p>
+                    <p><i class="fas fa-phone" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Teléfono:</strong> 261 694-0727</p>
+                    <p><i class="fas fa-wifi" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Servicios:</strong> Venta de repuestos, servicio técnico, envíos</p>
+                    <a href="https://maps.app.goo.gl/f7P1whZspYVtY4mA9" class="btn btn-primary" style="margin-top: 15px; width: 100%;" target="_blank">
+                        <i class="fas fa-directions"></i> Ver en Google Maps
+                    </a>
+                </div>
+                
+                <div class="location-card fade-in">
+                    <div class="location-header">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div>
+                            <h3>San Martín</h3>
+                            <p style="color: rgba(255, 255, 255, 0.8); font-size: 14px;">Sucursal Oeste</p>
+                        </div>
+                    </div>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Dirección:</strong> Salta 488, San Martín, Mendoza</p>
+                    <p><i class="fas fa-clock" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Horarios:</strong> Lunes a Sábado: 9:00 - 18:00</p>
+                    <p><i class="fas fa-phone" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Teléfono:</strong> 261 511-2348</p>
+                    <p><i class="fas fa-wifi" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Servicios:</strong> Repuestos, accesorios, servicio técnico express</p>
+                    <a href="https://maps.app.goo.gl/f7P1whZspYVtY4mA9" class="btn btn-primary" style="margin-top: 15px; width: 100%;" target="_blank">
+                        <i class="fas fa-directions"></i> Ver en Google Maps
+                    </a>
+                </div>
+                
+                <div class="location-card fade-in">
+                    <div class="location-header">
+                        <div class="location-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div>
+                            <h3>Tunuyán</h3>
+                            <p style="color: rgba(255, 255, 255, 0.8); font-size: 14px;">Sucursal Sur</p>
+                        </div>
+                    </div>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Dirección:</strong> Pelegrini 259, Tunuyán, Mendoza</p>
+                    <p><i class="fas fa-clock" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Horarios:</strong> Lunes a Viernes: 8:30 - 17:30 | Sábados: 9:00 - 13:00</p>
+                    <p><i class="fas fa-phone" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Teléfono:</strong> 261 694-0727</p>
+                    <p><i class="fas fa-wifi" style="color: var(--logo-orange); margin-right: 10px;"></i> <strong>Servicios:</strong> Repuestos especializados, envíos regionales</p>
+                    <a href="https://maps.app.goo.gl/f7P1whZspYVtY4mA9" class="btn btn-primary" style="margin-top: 15px; width: 100%;" target="_blank">
+                        <i class="fas fa-directions"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIO TÉCNICO DETALLADO -->
+    <section class="section" style="background: rgba(30, 58, 138, 0.1);">
+        <div class="container">
+            <h2 class="section-title">Servicio <span>Técnico Especializado</span></h2>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Reparación de Pantallas</h3>
+                    <p>Cambio de pantallas rotas para todas las marcas: iPhone, Samsung, Motorola, Xiaomi, etc. Usamos repuestos originales y de alta calidad.</p>
+                    <ul style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Garantía de 90 días</li>
+                        <li>Repuestos originales</li>
+                        <li>Servicio express (mismo día)</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>Cambio de Baterías</h3>
+                    <p>Baterías nuevas con máxima duración. Diagnóstico gratuito y cambio rápido sin perder datos.</p>
+                    <ul style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Baterías de alta capacidad</li>
+                        <li>Garantía de 6 meses</li>
+                        <li>Mantenimiento de sellado</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Módulos de Carga</h3>
+                    <p>Reparación de puertos de carga, problemas de conexión y fallas en la carga del dispositivo.</p>
+                    <ul style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Puertos originales</li>
+                        <li>Limpieza profunda</li>
+                        <li>Prueba de funcionamiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPOS DE REPUESTOS DETALLADOS -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Tipos de <span>Repuestos</span></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px;">
+                <div class="fade-in" style="background: rgba(30, 58, 138, 0.15); padding: 25px; border-radius: var(--radius); border-left: 4px solid var(--logo-blue);">
+                    <h3 style="color: var(--logo-blue); margin-bottom: 15px;">📱 Pantallas</h3>
+                    <p>OLED, LCD, AMOLED para todas las marcas y modelos. Calidad garantizada.</p>
+                    <p style="margin-top: 10px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Garantía: 90 días
+                    </p>
+                </div>
+                
+                <div class="fade-in" style="background: rgba(30, 58, 138, 0.15); padding: 25px; border-radius: var(--radius); border-left: 4px solid var(--logo-orange);">
+                    <h3 style="color: var(--logo-orange); margin-bottom: 15px;">🔋 Baterías</h3>
+                    <p>Originales y genéricas de alta capacidad. Mayor duración que la original.</p>
+                    <p style="margin-top: 10px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Garantía: 6 meses
+                    </p>
+                </div>
+                
+                <div class="fade-in" style="background: rgba(30, 58, 138, 0.15); padding: 25px; border-radius: var(--radius); border-left: 4px solid var(--logo-blue);">
+                    <h3 style="color: var(--logo-blue); margin-bottom: 15px;">🔌 Módulos de Carga</h3>
+                    <p>Puertos USB-C, Lightning, Micro USB. Repuestos originales y compatibles.</p>
+                    <p style="margin-top: 10px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Garantía: 60 días
+                    </p>
+                </div>
+                
+                <div class="fade-in" style="background: rgba(30, 58, 138, 0.15); padding: 25px; border-radius: var(--radius); border-left: 4px solid var(--logo-orange);">
+                    <h3 style="color: var(--logo-orange); margin-bottom: 15px;">🎧 Accesorios</h3>
+                    <p>Fundas, protectores de pantalla, auriculares, cargadores rápidos.</p>
+                    <p style="margin-top: 10px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-check-circle"></i> Variedad de marcas
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENVÍOS DETALLADOS -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(30, 58, 138, 0.1));">
+        <div class="container">
+            <h2 class="section-title">Envíos <span>Nacionales</span></h2>
+            
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Envío Express</h3>
+                    <p><strong>24-48 horas</strong> en ciudades principales</p>
+                    <ul style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Seguimiento en tiempo real</li>
+                        <li>Seguro incluido</li>
+                        <li>Entrega con firma</li>
+                        <li>Cobertura: CABA, GBA, Rosario, Córdoba, Mendoza</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-shipping-fast"></i> Ideal para repuestos urgentes
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Envío Estándar</h3>
+                    <p><strong>3-5 días hábiles</strong> a todo el país</p>
+                    <ul style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Cobertura nacional completa</li>
+                        <li>Rastreo online</li>
+                        <li>Seguro incluido</li>
+                        <li>Puntos de retiro disponibles</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-map-marked-alt"></i> Llegamos a todo Argentina
+                    </p>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3>¿Cómo Funciona?</h3>
+                    <p>Proceso simple y transparente:</p>
+                    <ol style="margin-top: 15px; padding-left: 20px; color: #cbd5e1;">
+                        <li>Consultas disponibilidad por WhatsApp</li>
+                        <li>Confirmamos stock y precio</li>
+                        <li>Elegís método de envío</li>
+                        <li>Te enviamos link de pago</li>
+                        <li>Despachamos con seguimiento</li>
+                    </ol>
+                    <p style="margin-top: 15px; color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-comments"></i> Asistencia durante todo el proceso
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO COMPLETO -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-section fade-in">
+                <h2 class="section-title" style="margin-bottom: 40px;">Contáctanos <span>Ahora</span></h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon" style="background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3>WhatsApp Principal</h3>
+                            <p style="font-size: 18px; font-weight: 600;">261 694-0727</p>
+                            <p style="color: #cbd5e1; font-size: 14px; margin: 5px 0;">Para consultas de repuestos y envíos</p>
+                            <a href="https://wa.me/5492616940727" style="color: var(--whatsapp-green); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Enviar mensaje →
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon" style="background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3>WhatsApp Secundario</h3>
+                            <p style="font-size: 18px; font-weight: 600;">261 511-2348</p>
+                            <p style="color: #cbd5e1; font-size: 14px; margin: 5px 0;">Para servicio técnico y soporte</p>
+                            <a href="https://wa.me/5492615112348" style="color: var(--whatsapp-green); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Enviar mensaje →
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon" style="background: linear-gradient(45deg, var(--instagram-blue), var(--instagram-purple), var(--instagram-pink));">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h3>Instagram</h3>
+                            <p style="font-size: 18px; font-weight: 600;">@jmcelularesmza</p>
+                            <p style="color: #cbd5e1; font-size: 14px; margin: 5px 0;">Seguinos para novedades y ofertas</p>
+                            <a href="https://www.instagram.com/jmcelularesmza" style="color: var(--instagram-pink); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">
+                                <i class="fab fa-instagram"></i> Seguir en Instagram →
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon" style="background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div>
+                            <h3>Envíos Nacionales</h3>
+                            <p style="font-size: 18px; font-weight: 600;">A todo el país</p>
+                            <p style="color: #cbd5e1; font-size: 14px; margin: 5px 0;">Express (24-48h) y Estándar (3-5 días)</p>
+                            <p style="color: var(--logo-orange); font-weight: 600; margin-top: 10px;">
+                                <i class="fas fa-check-circle"></i> Seguimiento incluido
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- INFORMACIÓN ADICIONAL -->
+                <div style="background: rgba(30, 58, 138, 0.15); padding: 30px; border-radius: var(--radius); margin-top: 40px; border: 1px solid rgba(249, 115, 22, 0.2);">
+                    <h3 style="color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-info-circle" style="color: var(--logo-orange);"></i> Información Adicional
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div>
+                            <p style="color: var(--logo-orange); font-weight: 600; margin-bottom: 5px;">
+                                <i class="fas fa-clock"></i> Horarios de Atención
+                            </p>
+                            <p style="color: #cbd5e1; font-size: 14px;">
+                                Lunes a Viernes: 9:00 - 19:00<br>
+                                Sábados: 9:00 - 13:00<br>
+                                <span style="color: var(--logo-orange);">WhatsApp 24/7 para consultas</span>
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <p style="color: var(--logo-orange); font-weight: 600; margin-bottom: 5px;">
+                                <i class="fas fa-shield-alt"></i> Garantías
+                            </p>
+                            <p style="color: #cbd5e1; font-size: 14px;">
+                                • Repuestos: 90 días<br>
+                                • Baterías: 6 meses<br>
+                                • Servicio técnico: 30 días<br>
+                                • Envíos: Seguro incluido
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <p style="color: var(--logo-orange); font-weight: 600; margin-bottom: 5px;">
+                                <i class="fas fa-credit-card"></i> Métodos de Pago
+                            </p>
+                            <p style="color: #cbd5e1; font-size: 14px;">
+                                • Transferencia bancaria<br>
+                                • Mercado Pago<br>
+                                • Efectivo en sucursal<br>
+                                • Tarjetas (consultar)
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <p style="color: var(--logo-orange); font-weight: 600; margin-bottom: 5px;">
+                                <i class="fas fa-truck-loading"></i> Zonas de Cobertura
+                            </p>
+                            <p style="color: #cbd5e1; font-size: 14px;">
+                                • Mendoza y alrededores<br>
+                                • Todo Argentina vía envíos<br>
+                                • Envíos internacionales (consultar)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LLAMADO A LA ACCIÓN FINAL -->
+                <div style="text-align: center; margin-top: 50px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: white;">
+                        ¿Listo para reparar tu celular o conseguir repuestos?
+                    </h3>
+                    <p style="color: #cbd5e1; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Contáctanos ahora por WhatsApp y recibe asesoramiento personalizado. Te ayudamos a elegir el repuesto correcto y coordinamos el envío si lo necesitas.
+                    </p>
+                    
+                    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://wa.me/5492616940727" class="btn btn-whatsapp" style="padding: 18px 40px; font-size: 18px;" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Consultar Repuestos
+                        </a>
+                        
+                        <a href="https://wa.me/5492615112348" class="btn btn-primary" style="padding: 18px 40px; font-size: 18px;" target="_blank">
+                            <i class="fas fa-tools"></i> Servicio Técnico
+                        </a>
+                    </div>
+                    
+                    <p style="color: #94a3b8; margin-top: 30px; font-size: 14px;">
+                        <i class="fas fa-bolt" style="color: var(--logo-orange);"></i> Respuesta en menos de 5 minutos
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <img src="logo-jm.jpg" alt="JM Celulares Logo" style="height: 60px; border-radius: 10px; border: 2px solid var(--logo-orange);">
+                    </div>
+                    <p style="color: #cbd5e1; margin-bottom: 20px; line-height: 1.8;">
+                        <strong>JM Celulares</strong> - Especialistas en repuestos originales y genéricos para celulares. 
+                        Con 3 sucursales en Mendoza y envíos a todo el país. Garantía en todos nuestros productos y servicios.
+                    </p>
+                    <p style="color: var(--logo-orange); font-weight: 600;">
+                        <i class="fas fa-map-marker-alt"></i> Mendoza, Argentina
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 18px; color: white;">Contacto Directo</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <a href="https://wa.me/5492616940727" style="color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <div style="width: 36px; height: 36px; background: var(--whatsapp-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fab fa-whatsapp" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">WhatsApp Principal</div>
+                                <div style="font-size: 14px; color: #94a3b8;">261 694-0727</div>
+                            </div>
+                        </a>
+                        
+                        <a href="https://wa.me/5492615112348" style="color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <div style="width: 36px; height: 36px; background: var(--whatsapp-green); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fab fa-whatsapp" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">WhatsApp Secundario</div>
+                                <div style="font-size: 14px; color: #94a3b8;">261 511-2348</div>
+                            </div>
+                        </a>
+                        
+                        <a href="https://www.instagram.com/jmcelularesmza" style="color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(45deg, var(--instagram-blue), var(--instagram-purple), var(--instagram-pink)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fab fa-instagram" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Instagram</div>
+                                <div style="font-size: 14px; color: #94a3b8;">@jmcelularesmza</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 18px; color: white;">Servicios</h3>
+                    <ul style="list-style: none; color: #cbd5e1; display: grid; gap: 10px;">
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Repuestos Originales
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Repuestos Genéricos
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Servicio Técnico
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Envíos Nacionales
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Accesorios
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-check" style="color: var(--logo-orange); font-size: 12px;"></i>
+                            Asesoramiento Personalizado
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 18px; color: white;">Sucursales</h3>
+                    <div style="color: #cbd5e1; display: grid; gap: 12px;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--logo-orange);">Ciudad de Mendoza</div>
+                            <div style="font-size: 14px;">Salta 1320</div>
+                            <div style="font-size: 13px; color: #94a3b8;">9:00-19:00 (Lun-Vie)</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--logo-orange);">San Martín</div>
+                            <div style="font-size: 14px;">Salta 488</div>
+                            <div style="font-size: 13px; color: #94a3b8;">9:00-18:00 (Lun-Sáb)</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--logo-orange);">Tunuyán</div>
+                            <div style="font-size: 14px;">Pelegrini 259</div>
+                            <div style="font-size: 13px; color: #94a3b8;">8:30-17:30 (Lun-Vie)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 JM Celulares - Mendoza, Argentina. Todos los derechos reservados.</p>
+                <p style="margin-top: 10px; font-size: 13px; color: rgba(203, 213, 225, 0.7);">
+                    Landing page creada por <span style="color: var(--logo-orange); font-weight: 600;">Alpaca</span> 🦙 | 
+                    <a href="http://168.119.236.138:3000/jm-azul-naranja.html" style="color: var(--logo-blue); text-decoration: none;">jm-azul-naranja.html</a>
+                </p>
+                <p style="margin-top: 5px; font-size: 12px; color: rgba(203, 213, 225, 0.5);">
+                    Última actualización: 26 de marzo de 2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/5492616940727" class="floating-btn floating-whatsapp" target="_blank" title="WhatsApp Principal">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/jmcelularesmza" class="floating-btn floating-instagram" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <script>
+        // Animaciones al scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎉 JM Celulares - Página completa cargada');
+            
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animación de elementos al aparecer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            document.querySelectorAll('.card, .location-card, .contact-item, .fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Contador de WhatsApp (simulado)
+            const whatsappCount = document.createElement('div');
+            whatsappCount.innerHTML = '📱 <strong>261 694-0727</strong>';
+            whatsappCount.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 30px;
+                background: linear-gradient(135deg, var(--logo-blue), var(--logo-orange));
+                color: white;
+                padding: 12px 20px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: 600;
+                box-shadow: var(--shadow);
+                z-index: 999;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: pulse 2s infinite;
+            `;
+            document.body.appendChild(whatsappCount);
+            
+            // Estilo para la animación de pulso
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+                    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+                    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+                }
+            `;
+            document
